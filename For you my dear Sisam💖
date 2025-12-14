@@ -1,0 +1,174 @@
+import { motion } from "framer-motion";
+import { Heart } from "lucide-react";
+
+export default function LoveIntro({ onNext }) {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-pink-950 via-rose-950 to-black px-4">
+      <div className="text-center max-w-3xl">
+        {/* Heart Animation */}
+        <motion.div
+          className="mb-8"
+          initial={{ scale: 0 }}
+          animate={{ scale: 1 }}
+          transition={{ delay: 0.5, type: "spring" }}
+        >
+          <div className="w-36 h-36 mx-auto rounded-full bg-gradient-to-br from-pink-500/20 to-rose-500/20 flex items-center justify-center border border-pink-400/40 backdrop-blur">
+            <Heart className="w-16 h-16 text-pink-400 animate-pulse" />
+          </div>
+        </motion.div>
+
+        {/* Heading */}
+        <motion.h1
+          className="text-5xl md:text-7xl font-bold mb-4 bg-gradient-to-r from-pink-400 via-rose-400 to-pink-400 bg-clip-text text-transparent font-serif"
+          initial={{ y: 50, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 1.2 }}
+        >
+          For You, My Sisam💖
+        </motion.h1>
+
+        {/* Subtext */}
+        <motion.p
+          className="text-xl md:text-2xl text-pink-100/90 mb-8"
+          initial={{ y: 30, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 2.2 }}
+        >
+          I made this small, quiet corner of the internet just for you — to remind you that you are deeply valued, emotionally safe, and genuinely loved in a way that is patient, steady, and real.
+        </motion.p>
+
+        {/* Button */}
+        <motion.div
+          initial={{ y: 40, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ delay: 3.5 }}
+        >
+          <button
+            onClick={onNext}
+            className="bg-gradient-to-r from-pink-500 via-rose-500 to-pink-500 text-white px-10 py-4 rounded-full text-lg font-semibold shadow-xl hover:shadow-pink-500/30 transition"
+          >
+            For You baby ji♡
+          </button>
+        </motion.div>
+      </div>
+    </div>
+  );
+}
+
+// ===============================
+// Page 2: Love Messages (Scroll Based)
+// ===============================
+
+import { Typewriter } from "react-simple-typewriter";
+
+export function LovePages() {
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-black via-rose-950 to-pink-950 px-6 py-20 space-y-32">
+      {/* Why I Love You */}
+      <motion.section
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="max-w-3xl mx-auto text-center"
+      >
+        <h2 className="text-4xl md:text-5xl font-bold text-pink-300 mb-6">
+          Why I Love You
+        </h2>
+        <p className="text-xl text-pink-100/90">
+          <Typewriter
+            words={["I love how grounded and calm you are.","I love your loyalty — when you choose, you choose fully.","I love the way your silence still feels warm.","I love you, not loudly, but deeply and sincerely."]}
+            loop={false}
+            cursor
+            cursorStyle="|"
+            typeSpeed={50}
+            deleteSpeed={30}
+            delaySpeed={1200}
+          />
+        </p>
+      </motion.section>
+
+      {/* What You Mean to Me */}
+      <motion.section
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="max-w-3xl mx-auto text-center"
+      >
+        <h2 className="text-4xl md:text-5xl font-bold text-rose-300 mb-6">
+          What You Mean to Me
+        </h2>
+        <p className="text-xl text-pink-100/90">
+          You are my emotional home.
+When life becomes overwhelming, you are where my mind feels calm.
+When I doubt myself, you are the reason I keep going.
+        </p>
+      </motion.section>
+
+      {/* My Promise */}
+      <motion.section
+        initial={{ opacity: 0, y: 60 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8 }}
+        className="max-w-3xl mx-auto text-center"
+      >
+        <h2 className="text-4xl md:text-5xl font-bold text-pink-400 mb-6">
+          My Promise to You
+        </h2>
+        <p className="text-xl text-pink-100/90">
+          I promise patience when things take time.
+I promise honesty even when it is difficult.
+I promise consistency, respect, and growth.
+No matter how slowly life moves, my heart will always choose you.
+        </p>
+      </motion.section>
+    </div>
+  );
+}
+
+
+// ===============================
+// Final Page: Quiet Confession
+// ===============================
+
+export function FinalConfession() {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-black via-rose-950 to-pink-950 px-6">
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1 }}
+        className="max-w-2xl text-center"
+      >
+        <h2 className="text-4xl md:text-5xl font-bold text-pink-300 mb-8">
+          One Last Thing
+        </h2>
+        <p className="text-xl text-pink-100/90 leading-relaxed">
+          I don’t need to rush love with you.
+          I don’t need perfection.
+          I only want something real, steady, and lasting.
+          
+          If life allows it,
+          I want to walk beside you —
+          quietly supporting,
+          choosing you every day,
+          and building something meaningful together.
+        </p>
+        <p className="mt-10 text-pink-400 text-lg">
+          — Always yours
+        </p>
+      </motion.div>
+    </div>
+  );
+}
+
+/*
+MESSAGE TO SEND WITH THE LINK:
+
+“I made something small for you.
+No pressure, no expectations — just something honest.
+Whenever you feel like it, open it quietly.
+🤍”
+*/
